@@ -137,7 +137,7 @@ Host: target.example
 
 **확인할 것**: 서버가 반환한 문자열과 브라우저 주소창의 최종 host를 함께 기록한다. 백슬래시와 인코딩은 서버·프레임워크·브라우저에 따라 해석이 달라 실제 이동 결과가 필요하다.
 
-`javascript:`·`data:`는 외부 redirect 확인값과 목적이 다르다. 링크·meta refresh·JavaScript sink에서 실행되면 URL scheme 검증 또는 XSS 관점으로 별도 판정한다.
+`javascript:`·`data:`는 외부 redirect 확인값과 목적이 다르다. 링크·meta refresh·JavaScript sink에서 실행되면 URL scheme 검증 또는 XSS 관점으로 별도 판정한다. 스킴 필터를 엔티티·제어문자로 우회하는 변형은 [XSS 문서의 `심화 사례: javascript: 스킴과 HTML 엔티티 우회`](./xss.md)에서 다룬다.
 
 ### 3. `@` 앞부분을 host로 오인하는지 확인
 
@@ -230,7 +230,7 @@ OAuth, SSO, URL allowlist가 위 내부 주소까지는 허용하고 이후 redi
 ### 8. 브라우저 코드와 다른 취약점 경계
 
 - meta refresh·`location.href`가 외부 host로 이동하면 client-side open redirect로 판정한다.
-- `javascript:`·`data:` scheme이 실행되면 URL scheme 검증 또는 XSS 가능성을 별도로 확인한다.
+- `javascript:`·`data:` scheme이 실행되면 URL scheme 검증 또는 [XSS](./xss.md) 가능성을 별도로 확인한다.
 - 서버가 redirect를 따라 외부·내부 URL을 요청하면 [SSRF](./ssrf.md)에서 이어간다.
 - `%0d%0a`로 새 Header를 삽입할 수 있으면 HTTP Response Splitting으로 분리한다.
 
